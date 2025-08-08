@@ -284,6 +284,7 @@ describe('doGenerate', () => {
           "top_logprobs": undefined,
           "top_p": undefined,
           "user": undefined,
+          "verbosity": undefined,
         },
       }
     `);
@@ -1349,6 +1350,25 @@ describe('doGenerate', () => {
         type: 'content',
         content: 'Hello, World!',
       },
+    });
+  });
+
+  it('should send verbosity setting', async () => {
+    prepareJsonResponse({ content: '' });
+
+    await model.doGenerate({
+      prompt: TEST_PROMPT,
+      providerOptions: {
+        openai: {
+          verbosity: 'low',
+        },
+      },
+    });
+
+    expect(await server.calls[0].requestBodyJson).toStrictEqual({
+      model: 'gpt-3.5-turbo',
+      messages: [{ role: 'user', content: 'Hello' }],
+      verbosity: 'low',
     });
   });
 
@@ -2541,6 +2561,7 @@ describe('doStream', () => {
           "top_logprobs": undefined,
           "top_p": undefined,
           "user": undefined,
+          "verbosity": undefined,
         },
       }
     `);
